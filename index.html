@@ -339,7 +339,7 @@
           </div>
           <div class="space-y-2">
             <h3 data-i18n="explainFolderStructure" class="font-bold text-slate-900 dark:text-slate-100">ทำไมโฟลเดอร์ /components/ui ถึงมีความสำคัญสูงสุด?</h3>
-            <p data-i18n="explainFolderDesc" class="text-sm text-slate-650 dark:text-slate-300 leading-relaxed">สถาปัตยกรรมของ shadcn/ui ออกแบบมาเพื่อมอบกรรมสิทธิ์และสิทธิ์ขาดในการควบคุมซอร์สโค้ดให้แก่นักพัฒนา โดยการวางไฟล์ส่วนประกอบพื้นฐานทั้งหมดไว้ในโฟลเดอร์เดียวกัน ทำให้อ้างอิงพาธ `@/components/ui/...` ได้อย่างเป็นระบบ ง่ายต่อการปรับแต่งหน้าตาหรือพฤกษาในระดับองค์กร และป้องกันปัญหาระบบพังจากการอัปเกรดภายนอก</p>
+            <p data-i18n="explainFolderDesc" class="text-sm text-slate-650 dark:text-slate-300 leading-relaxed">สถาปัตยกรรมของ shadcn/ui ออกแบบมาเพื่อมอบกรรมสิทธิ์และสิทธิ์ขาดในการควบคุมซอร์สโค้ดให้แก่นักพัฒนา โดยการวางไฟล์ส่วนประกอบพื้นฐานทั้งหมดไว้ในโฟลเดอร์เดียวกัน ทำให้อ้างอิงพาธ `@/components/ui/...` ได้อย่างเป็นระบบ ง่ายต่อการปรับแต่งหน้าตาหรือพฤกษาในระดับองค์กร และป้องกันปัญระบบพังจากการอัปเกรดภายนอก</p>
           </div>
         </div>
       </div>
@@ -355,7 +355,7 @@
         <div class="space-y-3">
           <div>
             <h3 data-i18n="step1" class="font-bold text-base text-slate-800 dark:text-slate-200">1. เริ่มต้นโครงสร้างโปรเจกต์</h3>
-            <p data-i18n="step1Desc" class="text-sm text-slate-500">ใช้คำสั่งสร้างแอปพลิเคชันเวอร์ชันใหม่ล่าสุดที่เปิดใช้งาน TypeScript เป็นค่าเริ่มต้น</p>
+            <p data-i18n="step1Desc" class="text-sm text-slate-505">ใช้คำสั่งสร้างแอปพลิเคชันเวอร์ชันใหม่ล่าสุดที่เปิดใช้งาน TypeScript เป็นค่าเริ่มต้น</p>
           </div>
           <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
             <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
@@ -392,21 +392,43 @@
         <!-- Step 3 -->
         <div class="space-y-3">
           <div>
-            <h3 data-i18n="step3" class="font-bold text-base text-slate-800 dark:text-slate-200">3. คัดลอกโค้ดส่วนประกอบที่ใช้ในหน้าเว็บบนโฟลเดอร์ของคุณ</h3>
-            <p data-i18n="step3Desc" class="text-sm text-slate-505">บันทึกไฟล์โค้ดสำหรับนำไปเรียกใช้งานซ้ำอย่างเป็นระเบียบ</p>
+            <h3 data-i18n="step3" class="font-bold text-base text-slate-800 dark:text-slate-200">3. คัดลอกโค้ดส่วนประกอบพื้นฐานและยูทิลิตี้สู่โฟลเดอร์โปรเจกต์</h3>
+            <p data-i18n="step3Desc" class="text-sm text-slate-505">สร้างไฟล์โครงสร้างหลักสำหรับใช้งาน Tailwind Class Combinator และ Dynamic Themes</p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             
-            <!-- Code Block 1 -->
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
-              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+            <!-- Code Block 1: lib/utils.ts -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg flex flex-col h-96">
+              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850 shrink-0">
+                <span class="text-xs text-slate-400 font-mono">lib/utils.ts</span>
+                <button onclick="copySnippet('code-utils')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
+                </button>
+              </div>
+              <div class="p-4 overflow-auto font-mono text-xs text-slate-300 leading-relaxed grow">
+                <pre id="code-utils" class="whitespace-pre select-all">import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+/**
+ * รวมคลาส Tailwind และลบคลาสซ้ำซ้อนอย่างมีประสิทธิภาพ
+ * เพื่อให้แน่ใจว่าการสลับ Dynamic Styles เป็นไปอย่างถูกต้อง
+ */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}</pre>
+              </div>
+            </div>
+
+            <!-- Code Block 2: theme-toggle.tsx -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg flex flex-col h-96">
+              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850 shrink-0">
                 <span class="text-xs text-slate-400 font-mono">components/ui/theme-toggle.tsx</span>
                 <button onclick="copySnippet('code-theme-toggle')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
                 </button>
               </div>
-              <div class="p-4 overflow-x-auto max-h-64 overflow-y-auto">
-                <pre id="code-theme-toggle" class="text-xs text-slate-300 font-mono leading-relaxed select-all">"use client"
+              <div class="p-4 overflow-auto font-mono text-xs text-slate-300 leading-relaxed grow">
+                <pre id="code-theme-toggle" class="whitespace-pre select-all">"use client"
 
 import { useState } from "react"
 import { Moon, Sun } from "lucide-react"
@@ -468,16 +490,16 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
               </div>
             </div>
 
-            <!-- Code Block 2 -->
-            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
-              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+            <!-- Code Block 3: tailwind.config.js -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg flex flex-col h-96">
+              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850 shrink-0">
                 <span class="text-xs text-slate-400 font-mono">tailwind.config.js</span>
                 <button onclick="copySnippet('code-tailwind-config')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
                 </button>
               </div>
-              <div class="p-4 overflow-x-auto max-h-64 overflow-y-auto">
-                <pre id="code-tailwind-config" class="text-xs text-slate-300 font-mono leading-relaxed select-all">module.exports = {
+              <div class="p-4 overflow-auto font-mono text-xs text-slate-300 leading-relaxed grow">
+                <pre id="code-tailwind-config" class="whitespace-pre select-all">module.exports = {
   content: ["./src/**/*.{ts,tsx}"],
   darkMode: "class",
   theme: {
@@ -520,6 +542,58 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
 
     </div>
 
+    <!-- INTERACTIVE SECTION: 5 NEW DEEP-DIVE MENUS -->
+    <section class="mt-20 border-t border-slate-200/50 dark:border-slate-900 pt-16 animate-in fade-in duration-500">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 data-i18n="ecoTitle" class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 to-indigo-950 dark:from-white dark:to-slate-300 bg-clip-text text-transparent pb-1">เจาะลึกระบบนิเวศการเขียนโค้ด 5 มิติ</h2>
+        <p data-i18n="ecoSubtitle" class="text-sm text-slate-650 dark:text-slate-400 mt-2">วิเคราะห์โครงสร้าง เจาะลึกระเบียบวิธี และวิวัฒนาการทฤษฎีพหุอัจฉริยะอย่างสมบูรณ์แบบ</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Selection Sidebar Menu -->
+        <div class="lg:col-span-4 flex flex-col gap-2.5">
+          <button onclick="switchEcoMenu('manifesto')" id="eco-btn-manifesto" class="eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 text-indigo-700 dark:text-indigo-400 font-semibold shadow-sm">
+            <div class="p-2 rounded-xl bg-indigo-500/10"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+            <span data-i18n="m1Tab">ปรัชญาและหลักการ</span>
+          </button>
+          <button onclick="switchEcoMenu('resonance')" id="eco-btn-resonance" class="eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+            <div class="p-2 rounded-xl bg-slate-500/10"><i data-lucide="activity" class="w-5 h-5"></i></div>
+            <span data-i18n="m2Tab">สมาธิและอัตราคลื่นสมอง</span>
+          </button>
+          <button onclick="switchEcoMenu('context')" id="eco-btn-context" class="eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+            <div class="p-2 rounded-xl bg-slate-500/10"><i data-lucide="music" class="w-5 h-5"></i></div>
+            <span data-i18n="m3Tab">ระเบียบวิธีควบคุมบริบท</span>
+          </button>
+          <button onclick="switchEcoMenu('aesthetics')" id="eco-btn-aesthetics" class="eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+            <div class="p-2 rounded-xl bg-slate-500/10"><i data-lucide="palette" class="w-5 h-5"></i></div>
+            <span data-i18n="m4Tab">ดีไซน์และมาตรฐานสุนทรียภาพ</span>
+          </button>
+          <button onclick="switchEcoMenu('roadmap')" id="eco-btn-roadmap" class="eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+            <div class="p-2 rounded-xl bg-slate-500/10"><i data-lucide="milestone" class="w-5 h-5"></i></div>
+            <span data-i18n="m5Tab">แผนงานวิวัฒนาการสู่ศตวรรษหน้า</span>
+          </button>
+        </div>
+
+        <!-- Right Content Presentation Viewport -->
+        <div class="lg:col-span-8 p-8 rounded-3xl border border-slate-200/80 dark:border-slate-900 bg-white/70 dark:bg-slate-950/60 backdrop-blur-md shadow-xl flex flex-col justify-between">
+          <div id="eco-display-pane" class="space-y-6">
+            <!-- Dynamic Injection Content Target -->
+            <h3 id="eco-display-title" class="font-bold text-2xl text-slate-900 dark:text-white flex items-center gap-2">ปรัชญาและหลักการ (Vibe Manifesto)</h3>
+            <p id="eco-display-desc" class="text-sm text-slate-650 dark:text-slate-300 leading-relaxed">การเปลี่ยนผ่านข้ามพรมแดนจากยุคของการพิมพ์คำสั่ง (Syntax Era) สู่สัญชาตญาณความสวยงาม และทัศนคติเชิงสากลของมนุษย์</p>
+            <div id="eco-display-extra" class="p-5 rounded-2xl bg-slate-100/60 dark:bg-slate-900/60 border border-slate-200/40 dark:border-slate-800/40">
+              <ul class="space-y-3 text-xs leading-relaxed">
+                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> <span id="eco-extra-p1"><b>สมาธิมาก่อนโค้ด</b>: รักษาคลื่นพลังงานสมองแบบ Flow State หลีกเลี่ยงความกังวลในไวยากรณ์ย่อย</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> <span id="eco-extra-p2"><b>การวนลูปสมบูรณ์</b>: โครงสร้างโปรแกรมที่ดีเกิดจากความสอดคล้องประสานและสุนทรียภาพแห่งความคิดเชิงระบบ</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i> <span id="eco-extra-p3"><b>การกู้คืนความล้มเหลว</b>: เปลี่ยนความท้าทายของการดีบั๊กให้กลายเป็นกระบวนการตอบสนองที่ไหลลื่น</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer block of page -->
@@ -537,6 +611,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
     let currentLang = 'TH';
     let isDark = true;
     let activeTab = 'playground';
+    let ecoMenu = 'manifesto';
     let vibeStyle = 'cyber';
     let chaos = 65;
     let syncSpeed = 4;
@@ -611,111 +686,263 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       }
     }
 
-    // Localized Translations Dictionary
+    // Localized Translations Dictionary - Expanded with Rich Professional Educational Copy
     const TRANSLATIONS = {
       TH: {
         brand: "AI Vibe Coding",
-        tagline: "ยุคแห่งการพัฒนาซอฟต์แวร์ด้วยจินตนาการและปัญญาประดิษฐ์",
+        tagline: "การปฏิวัติวงการซอฟต์แวร์ผ่านกระบวนทัศน์ใหม่ของการร่วมมือระหว่างมนุษย์และ AI",
         heroTitle: "เขียนโค้ดด้วยคลื่นพลังบวก",
-        heroSubtitle: "เพราะสิ่งที่สำคัญที่สุดในยุคถัดไปไม่ใช่ไวยากรณ์ภาษาคอมพิวเตอร์ แต่เป็นจินตนาการ วิสัยทัศน์ และการประคองคลื่นอารมณ์ของคุณ (Vibe) ให้ไหลลื่นร่วมกับ AI",
-        exploreBtn: "สำรวจระบบนิเวศน์",
+        heroSubtitle: "เพราะสิ่งที่สำคัญที่สุดในศตวรรษนี้ไม่ได้ขึ้นอยู่กับระดับความลึกซึ้งของภาษาคอมพิวเตอร์หรือไวยากรณ์โค้ดที่ละเอียดอ่อน แต่เป้าหมายที่แท้จริงคือความสมบูรณ์ของจินตนาการ ค่านิยมด้านความงาม และความต่อเนื่องของคลื่นพลังบวก (Vibe) ที่สอดคล้องประสานกับปัญญาประดิษฐ์",
+        exploreBtn: "เข้าสู่ระบบนิเวศการเรียนรู้",
         tabPlayground: "ห้องทดลอง Vibe Simulator",
         tabSetup: "คู่มือการจัดเตรียมระบบ (shadcn/ui)",
-        vibeConfigurator: "ตัวกำหนดค่า Vibe Configurator",
+        vibeConfigurator: "ตัวกำหนดค่าคลื่นอารมณ์และสัมผัสร่วม",
         vibeSelectorLabel: "เลือกสไตล์คลื่นพลัง (Choose Vibe Style):",
-        vibeIntensity: "ความเข้มข้นของอารมณ์ (Chaos Factor):",
-        vibeSpeed: "ความเร็วของลูปตอบสนอง (Sync Speed):",
-        btnSimulate: "เริ่มต้นเขียนด้วย Vibe",
-        terminalTitle: "หน้าต่างจำลองระบบประมวลผล Vibe Terminal v1.0.5",
-        explainFolderStructure: "ทำไมโฟลเดอร์ /components/ui ถึงมีความสำคัญสูงสุด?",
-        explainFolderDesc: "สถาปัตยกรรมของ shadcn/ui ออกแบบมาเพื่อมอบกรรมสิทธิ์และสิทธิ์ขาดในการควบคุมซอร์สโค้ดให้แก่นักพัฒนา โดยการวางไฟล์ส่วนประกอบพื้นฐานทั้งหมดไว้ในโฟลเดอร์เดียวกัน ทำให้อ้างอิงพาธ `@/components/ui/...` ได้อย่างเป็นระบบ ง่ายต่อการปรับแต่งหน้าตาหรือพฤติกรรมในระดับองค์กร และป้องกันปัญหาระบบพังจากการอัปเกรดภายนอก",
-        stepTitle: "ขั้นตอนการสร้างโปรเจกต์ด้วย shadcn CLI, Tailwind & TypeScript",
-        step1: "1. เริ่มต้นโครงสร้างโปรเจกต์",
-        step1Desc: "ใช้คำสั่งสร้างแอปพลิเคชันเวอร์ชันใหม่ล่าสุดที่เปิดใช้งาน TypeScript เป็นค่าเริ่มต้น",
-        step2: "2. ติดตั้งและเริ่มใช้งาน shadcn/ui",
-        step2Desc: "เรียกใช้เครื่องมือสร้างระบบโครงสร้างหลักและโฟลเดอร์ส่วนประกอบอำนวยความสะดวกทั้งหมด",
-        step3: "3. คัดลอกโค้ดส่วนประกอบที่ใช้ในหน้าเว็บบนโฟลเดอร์ของคุณ",
-        step3Desc: "บันทึกไฟล์โค้ดสำหรับนำไปเรียกใช้งานซ้ำอย่างเป็นระเบียบ",
-        copyBtn: "คัดลอกโค้ด",
-        copied: "คัดลอกแล้ว!"
+        vibeIntensity: "ระดับความเข้มข้นทางความคิด (Chaos Factor):",
+        vibeSpeed: "ความหน่วงการสะท้อนกลับของระบบ (Sync Speed):",
+        btnSimulate: "เริ่มต้นช่องสัญญาณเขียนด้วย Vibe",
+        terminalTitle: "สถานีประมวลผลจำลองโค้ดอัจฉริยะ Vibe Terminal v1.1.0",
+        explainFolderStructure: "ทำไมโฟลเดอร์ /components/ui ถึงมีความสำคัญสูงสุดในสถาปัตยกรรมระดับองค์กร?",
+        explainFolderDesc: "ระบบการจัดการแบบ shadcn/ui ปฏิวัติวงการเนื่องจากไม่ได้ใช้งานผ่าน NPM Module ที่ถูกปิดกั้น แต่เลือกที่จะจัดเก็บรหัสซอร์สโค้ดดิบลงบนไดเรกทอรีท้องถิ่นของคุณในห้องโฟลเดอร์เดียวกันทั้งหมด การจัดเก็บไว้ที่ `@/components/ui` ช่วยให้คุณเป็นเจ้าของโค้ดอย่างแท้จริง สามารถปรับเปลี่ยนรูปลักษณ์ของโปรเจกต์ได้อย่างอิสระโดยไม่ต้องกังวลกับการบิดเบือนพฤติกรรมจากภายนอกเมื่อไลบรารีอัปเดต",
+        stepTitle: "แผนผังการติดตั้งและจัดระบบขั้นสูงด้วย shadcn CLI, Tailwind CSS & TypeScript",
+        step1: "1. โครงสร้างฐานรากของแอปพลิเคชัน (Vite Scaffold)",
+        step1Desc: "เตรียมโครงข่ายแอปพลิเคชันที่พร้อมสำหรับการคอมไพล์ในสถาปัตยกรรม React และ TypeScript ที่รวดเร็วที่สุด",
+        step2: "2. เรียกใช้การสถาปนา CLI (Initialize CLI Blueprint)",
+        step2Desc: "เริ่มต้นใช้งานชุดสคริปต์สถาปัตยกรรมของ shadcn/ui เพื่อสร้างไฟล์ตั้งค่าตัวแปรการออกแบบ (CSS Variables) และเตรียมความพร้อมของพาธไดเรกทอรีทั้งหมด",
+        step3: "3. คัดลอกโค้ดส่วนประกอบพื้นฐานและยูทิลิตี้สู่โฟลเดอร์โปรเจกต์",
+        step3Desc: "ติดตั้งฟังก์ชันผสานคลาส (cn helper) รวมถึงสวิตช์ควบคุมแสงสี และการปรับแต่งเอนิเมชันใน tailwind เพื่อพร้อมเรียกใช้ในโครงสร้างโปรเจกต์ของคุณ",
+        copyBtn: "คัดลอกโค้ดไปยังคลิปบอร์ด",
+        copied: "บันทึกเรียบร้อย!",
+        
+        // Ecosystem New Menu Translations
+        ecoTitle: "เจาะลึกระบบนิเวศการเขียนโค้ด 5 มิติ",
+        ecoSubtitle: "วิเคราะห์โครงสร้าง เจาะลึกระเบียบวิธี และวิวัฒนาการทฤษฎีพหุอัจฉริยะอย่างสมบูรณ์แบบ",
+        m1Tab: "1. ปรัชญาและหลักการ",
+        m1Title: "ปรัชญาและหลักการของ Vibe Coder",
+        m1Detail: "การเปลี่ยนผ่านข้ามพรมแดนจากยุคของการพิมพ์คำสั่ง (Syntax Era) สู่สัญชาตญาณความสวยงาม และทัศนคติเชิงสากลของมนุษย์ที่ชี้นำปัญญาประดิษฐ์",
+        m1Point1: "<b>สมาธิมาก่อนโค้ด</b>: รักษาคลื่นพลังงานสมองแบบ Flow State หลีกเลี่ยงความกังวลในไวยากรณ์ย่อย",
+        m1Point2: "<b>การวนลูปสมบูรณ์</b>: โครงสร้างโปรแกรมที่ดีเกิดจากความสอดคล้องประสานและสุนทรียภาพแห่งความคิดเชิงระบบ",
+        m1Point3: "<b>การกู้คืนความล้มเหลว</b>: เปลี่ยนความท้าทายของการดีบั๊กให้กลายเป็นกระบวนการตอบสนองที่ไหลลื่น",
+
+        m2Tab: "2. สมาธิและคลื่นสมอง",
+        m2Title: "การสะท้อนระดับสมาธิ (Cognitive Resonance)",
+        m2Detail: "ผลวิเคราะห์ระบบกลไกการป้อนกลับทางอารมณ์ของนักพัฒนาที่สอดคล้องสัมพันธ์กับสัดส่วนความแม่นยำในการตีความความหมายของ AI",
+        m2Point1: "<b>การตรวจจับ Flow Rate</b>: ความเร็วและจังหวะการเลื่อนเมาส์ประเมินสมาธิขั้นสูง",
+        m2Point2: "<b>การประคองความสงบ (Zen)</b>: ระดับความลนลานต่ำส่งเสริมให้อัลกอริทึมที่ AI สร้างคงทนสูงสุด",
+        m2Point3: "<b>การชินชากับความผิดพลาด</b>: นำพาทัศนคติเชิงบวกเปลี่ยนอุปสรรคให้เป็นขั้นตอนสร้างสรรค์",
+
+        m3Tab: "3. ระเบียบวิธีควบคุมบริบท",
+        m3Title: "ศิลปะการเรียบเรียงบริบทป้อน AI (Prompt Orchestration)",
+        m3Detail: "ชุดกลยุทธ์การป้อน 'ความรู้สึก ทิศทาง และจินตนาการ' แทนการควบคุมคำสั่งเชิงเดี่ยว เพื่อขยายขอบข่ายขีดความสามารถของ LLMs",
+        m3Point1: "<b>กำหนดสโคปขอบเขต</b>: ตีกรอบจินตนาการและตัวกำหนดความงามให้ชัดเจน",
+        m3Point2: "<b>การกำหนดแบบแผนพฤติกรรม</b>: ระบุบทบาทและบุคลิกตอบสนองเพื่อความสม่ำเสมอของผลลัพธ์",
+        m3Point3: "<b>โครงสร้าง JSON/TS</b>: ตบแต่งพารามิเตอร์ส่งออกให้เป็นระเบียบโครงสร้างพร้อมสวมรอยระบบจริง",
+
+        m4Tab: "4. มาตรฐานสุนทรียภาพ",
+        m4Title: "อินเทอร์เฟซและการออกแบบสุนทรียภาพยุคถัดไป",
+        m4Detail: "รหัสโปรแกรมที่สมบูรณ์ไม่ใช่เพียงเพื่อรันผ่านอย่างไร้ข้อผิดพลาด แต่คือน้ำหนัก ความเรียบเนียน และปฏิกิริยาตอบสนองทางธรรมชาติ",
+        m4Point1: "<b>มาตรฐานลื่นไหล (Fluid Tokens)</b>: โครงสร้างเลย์เอาต์ยืดหยุ่นที่มองข้ามพิกเซลตายตัว",
+        m4Point2: "<b>สลับธีมเนียนกริบ (Zero-Lag Themes)</b>: โทนสีและเงามืดที่ออกแบบมาเพื่อลดความเมื่อยล้าทางสายตา",
+        m4Point3: "<b>กลมกลืนตามธรรมชาติ (Natural UI)</b>: องค์ประกอบส่วนต่อประสานที่ดูละมุน สะอาด และตอบรับสัญชาตญาณ",
+
+        m5Tab: "5. แผนงานวิวัฒนาการโรดแมป",
+        m5Title: "แผนงานสู่อนาคตแห่งการเขียนโค้ดไร้รหัสปี 2030",
+        m5Detail: "แผนที่วิวัฒนาการทางวิศวกรรม จากการเขียนโค้ดร่วมเป็นคู่นอน (Co-piloting) สู่การชี้นำผ่านกระแสความคิดและการจัดกระบวนพฤติกรรมของเอเจนต์",
+        m5Point1: "<b>Phase 1: ปัญญาประดิษฐ์ประสานสมอง</b>: พลวัตอินเตอร์เฟซด้วยเสียงและทิศทางอารมณ์ด่วน",
+        m5Point2: "<b>Phase 2: ฝูงบินเอเจนต์อัตโนมัติ</b>: การสั่งงานควบคุมเอเจนต์เขียนระบบแบบกระจายตัว",
+        m5Point3: "<b>Phase 3: Direct Thought Compilation</b>: สถาปัตยกรรมเชื่อมโยงคอมไพล์ซอฟต์แวร์โดยตรงจากคลื่นสมอง"
       },
       EN: {
         brand: "AI Vibe Coding",
-        tagline: "The era of building software through raw vibes, intuition, and AI",
+        tagline: "Revolutionizing software engineering through human-machine intuition",
         heroTitle: "Code at the Speed of Your Vibe",
-        heroSubtitle: "In the new paradigm, the ultimate bottleneck is no longer syntax or compilers. It is your imagination, aesthetic taste, and the energy (Vibe) you sync with AI assistants.",
-        exploreBtn: "Explore Ecosystem",
-        tabPlayground: "Vibe Simulator Playground",
-        tabSetup: "System Configuration Guide (shadcn/ui)",
-        vibeConfigurator: "Vibe Configurator",
-        vibeSelectorLabel: "Choose Vibe Style:",
-        vibeIntensity: "Vibe Intensity (Chaos Factor):",
-        vibeSpeed: "Response Speed (Sync Speed):",
-        btnSimulate: "Generate Code from Vibe",
-        terminalTitle: "Vibe Sandbox Terminal v1.0.5",
-        explainFolderStructure: "Why is the /components/ui Folder Vital?",
-        explainFolderDesc: "The shadcn/ui architecture is distinct because it doesn't distribute components as packaged NPM modules. Instead, it copies raw code directly to your local project directory. This puts complete ownership in your hands, allowing you to easily customize, refactor, and tailor styles to match your production demands.",
-        stepTitle: "Step-by-step Setup Guide with shadcn CLI, Tailwind & TypeScript",
-        step1: "1. Initialize Project Directory",
-        step1Desc: "Create a modern, high-performance web scaffold equipped with Vite and native TypeScript compiler.",
-        step2: "2. Initialize shadcn/ui System",
-        step2Desc: "Run the CLI initialization script to establish layout variables, design tokens, and standard directories.",
-        step3: "3. Implement Your Components",
-        step3Desc: "Deploy the custom components cleanly inside the components directory to establish a modular layout.",
-        copyBtn: "Copy Code",
-        copied: "Copied!"
+        heroSubtitle: "In the modern AI-assisted ecosystem, the ultimate development bottleneck is no longer pure syntax or low-level algorithms. Success belongs to those with profound imagination, high aesthetic standards, and the psychological energy (Vibe) maintained in harmony with AI agents.",
+        exploreBtn: "Explore Ecosystem Blueprint",
+        tabPlayground: "Interactive Vibe Simulator",
+        tabSetup: "System Orchestration Guide (shadcn/ui)",
+        vibeConfigurator: "Cognitive Vibe Configurator",
+        vibeSelectorLabel: "Select Intuitive Vibe Style:",
+        vibeIntensity: "Cognitive Flux (Chaos Factor):",
+        vibeSpeed: "Feedback Loop Latency (Sync Speed):",
+        btnSimulate: "Initiate Generative Vibe Session",
+        terminalTitle: "AI Neural Execution Environment Terminal v1.1.0",
+        explainFolderStructure: "Why is the /components/ui Directory Vital for Modern Clean Architecture?",
+        explainFolderDesc: "Unlike traditional packaged dependencies distributed through NPM registries, shadcn/ui copies the absolute raw components directly into your local repository workspace. Placing your atomic primitives in the `@/components/ui/...` path grants you complete code ownership. This prevents vendor lock-in, avoids unexpected upstream breakage, and allows for infinite customized styling directly in line with your design system.",
+        stepTitle: "Step-by-step System Setup Blueprint using shadcn CLI, Tailwind & TypeScript",
+        step1: "1. Bootstrap High-Performance Scaffold (Vite + React)",
+        step1Desc: "Establish a rapid, optimized production environment with strict TypeScript typing compiler configured by default.",
+        step2: "2. Initialize CLI Architecture Framework",
+        step2Desc: "Run the interactive initialization wizard to set up tailwind theme variables, global custom utility CSS structures, and folder layouts.",
+        step3: "3. Implement Atomic UI Primitives and Core Style Utilities",
+        step3Desc: "Implement the standard Tailwind merge helper (cn utility), responsive multi-state togglers, and layout configs directly inside your project structure.",
+        copyBtn: "Copy Code snippet to Clipboard",
+        copied: "Copied successfully!",
+
+        // Ecosystem New Menu Translations (EN)
+        ecoTitle: "AI Vibe Coding: 5-Dimensional Deep-Dive",
+        ecoSubtitle: "Explore the structural analysis, prompt schemas, cognitive resonance, and future paradigms.",
+        m1Tab: "1. Vibe Manifesto",
+        m1Title: "Vibe Coder Philosophy & Manifesto",
+        m1Detail: "Transitioning from the dry Syntax Era to the Intuitive Era. Source code is merely a mechanical byproduct of human intent, elegance, and stewardship.",
+        m1Point1: "<b>Flow Over Syntax</b>: Prioritize deep flow state, ignoring trivial compile errors in initial ideation phases.",
+        m1Point2: "<b>Co-Creation Loop</b>: Software design is an aesthetic feedback loop between human vision and AI generation.",
+        m1Point3: "<b>Resilient Ideation</b>: Treating compiler errors not as blockades, but as continuous feedback nodes.",
+
+        m2Tab: "2. Cognitive Resonance",
+        m2Title: "Cognitive Resonance & Attention Tracking",
+        m2Detail: "Analyzing how developer mental focus, micro-interactions, and anxiety levels correlate with generative AI accuracy.",
+        m2Point1: "<b>Flow Rate Metrics</b>: Mouse velocity, typing cadence, and response latencies trace user focus states.",
+        m2Point2: "<b>Zen Compiling</b>: Maintaining low cognitive friction yields superior structural integrity in generated schemas.",
+        m2Point3: "<b>Error Normalization</b>: Reframing bugs as pivot points to steer prompt guidelines iteratively.",
+
+        m3Tab: "3. Context Orchestration",
+        m3Title: "Art of Context & Prompt Orchestration",
+        m3Detail: "Mastering the syntax of feeling, boundaries, and contextual limits instead of rigid programmatic variables to expand LLM limits.",
+        m3Point1: "<b>Context Boundary Scoping</b>: Framing strict boundaries of look-and-feel variables cleanly.",
+        m3Point2: "<b>Behavioral Modeling</b>: Instructing agent personas with high fidelity styles and predictable JSON footprints.",
+        m3Point3: "<b>Output Blueprinting</b>: Formatting structural contracts using JSON schemas for immediate deployment.",
+
+        m4Tab: "4. Aesthetic Standards",
+        m4Title: "Aesthetics & Next-Gen Interface Standards",
+        m4Detail: "True engineering success is more than error-free runtime. It is the weight, the visual springiness, and natural feedback loops.",
+        m4Point1: "<b>Fluid Design Tokens</b>: Moving away from absolute pixel values to relative, adaptive viewport tokens.",
+        m4Point2: "<b>Zero-Lag Theme Swapping</b>: Calibrating palettes to adapt naturally to room lighting constraints.",
+        m4Point3: "<b>Aesthetic Intuition</b>: Designing minimal, ultra-clean web views that respond immediately to instinct.",
+
+        m5Tab: "5. Evolution Roadmap",
+        m5Title: "The 2030 Evolution Roadmap",
+        m5Detail: "Tracing the evolutionary journey of coding from passive autocomplete to multi-agent swarm orchestration and mental compilers.",
+        m5Point1: "<b>Phase 1: Multimodal Steering</b>: Combining voice guidance with visual canvas changes in real time.",
+        m5Point2: "<b>Phase 2: Autonomous Agent Swarms</b>: Directing distributed micro-agents across microservices cleanly.",
+        m5Point3: "<b>Phase 3: Direct Thought Compilation</b>: Synthesizing complete production apps directly from neural signals."
       },
       CN: {
         brand: "AI 氛围编程",
-        tagline: "凭借氛围、直觉与 AI 协同构建软件的新纪元",
+        tagline: "通过人机直觉全新协同，重塑软件开发的生产力范式",
         heroTitle: "随心所欲，氛围编程",
-        heroSubtitle: "在新一代开发范式中，制约创造力的瓶颈已不再是代码语法或编译规则，而是您的想象力、美学品位，以及您与 AI 助手共同维持的灵感气场（Vibe）。",
-        exploreBtn: "探索生态系统",
-        tabPlayground: "氛围模拟沙盒",
-        tabSetup: "项目配置指南 (shadcn/ui)",
-        vibeConfigurator: "灵感参数设定",
+        heroSubtitle: "在人机智能高度对齐的新时代，制约项目产出的瓶颈已不再是晦涩的代码语法或机械化的编译器指令。真正的核心竞争力在于您的产品远见、艺术审美，以及与 AI 保持高强度思想同步的灵感氛围 (Vibe)。",
+        exploreBtn: "探索生态架构",
+        tabPlayground: "灵感生成沙盒",
+        tabSetup: "项目工程规范 (shadcn/ui)",
+        vibeConfigurator: "人机协同氛围参数控制器",
         vibeSelectorLabel: "选择灵感风格 (Choose Vibe Style):",
-        vibeIntensity: "混沌系数 (Chaos Factor):",
-        vibeSpeed: "同步速度 (Sync Speed):",
-        btnSimulate: "依托灵感流生成代码",
-        terminalTitle: "氛围控制终端 v1.0.5",
-        explainFolderStructure: "为什么 /components/ui 文件夹至关重要？",
-        explainFolderDesc: "shadcn/ui 的设计精髓在于放弃了传统打包的依赖库形式，转而将底层的轻量代码直接注入您的本地路径中。这种架构让您拥有完全的定制和修改主导权，防止了因上游组件库升级引发的非预期破坏。",
-        stepTitle: "使用 shadcn CLI、Tailwind 和 TypeScript 逐步搭建教程",
-        step1: "1. 初始化项目底座",
-        step1Desc: "使用带有完善 TypeScript 支持的高效脚手架一键部署基础框架。",
-        step2: "2. 初始化 shadcn/ui 脚手架",
-        step2Desc: "运行自动化配置命令行，设定全局主题设计变量并规划模块文件夹。",
-        step3: "3. 部署自定业务组件",
-        step3Desc: "将您高频复用的 UI 组件安全地放置在统筹规划的专用子目录中。",
-        copyBtn: "复制代码",
-        copied: "已复制！"
+        vibeIntensity: "脑电波震荡指数 (Chaos Factor):",
+        vibeSpeed: "反馈模型交互延迟 (Sync Speed):",
+        btnSimulate: "激活氛围编码通道",
+        terminalTitle: "神经网络代码生成终端控制台 v1.1.0",
+        explainFolderStructure: "为什么在企业级架构中将组件存放在 /components/ui 具有非凡意义？",
+        explainFolderDesc: "shadcn/ui 的核心开创性理念在于放弃臃肿的第三方包依赖形式。它倡导直接在本地开发路径树中运行源码复写。所有基础组件置于 `@/components/ui` 文件夹中后，开发者便获得了代码的主控所有权，从根本上防止了上游升级带来的灾难性冲突，并完美地融合了极致定制化生产需求。",
+        stepTitle: "使用 shadcn CLI、Tailwind CSS 及 TypeScript 进行敏捷项目搭建",
+        step1: "1. 快速构筑超高性能脚手架 (Vite + React)",
+        step1Desc: "一键部署搭载有最完整严密 TypeScript 校验的开发基础设施框架。",
+        step2: "2. 引导运行系统级 CLI 部署指令",
+        step2Desc: "执行配置实用脚本，建立底层设计系统映射文件、CSS 全局变量及标准子目录树规划。",
+        step3: "3. 部署核心公共方法及自定义视图交互组件",
+        step3Desc: "安全植入 Tailwind 融合工具类 (cn 辅助函数)、全局暗黑/明亮视觉控制器以及自定义过渡动画变量至对应目录。",
+        copyBtn: "复制源码",
+        copied: "已成功复制！",
+
+        // Ecosystem New Menu Translations (CN)
+        ecoTitle: "AI 氛围编程: 5维深度剖析",
+        ecoSubtitle: "研究体系架构、提示工程、心流状态共鸣和未来演进路线。",
+        m1Tab: "1. 氛围宣言",
+        m1Title: "Vibe Coder 哲学与宣言",
+        m1Detail: "从干瘪的机器语法时代向人类审美直觉时代的跨越。代码只是人类意图、愿景与精神气场的投射和副产品。",
+        m1Point1: "<b>心流高于语法</b>: 在初期创意爆发阶段，优先保证开发心流状态，包容琐碎编译错误。",
+        m1Point2: "<b>共创循环机制</b>: 软件设计本质上是人类宏观远见与 AI 高效生成之间的审美迭代机制。",
+        m1Point3: "<b>容错设计思维</b>: 将编译器或运行错误视为优化提示词和上下文架构的连续节点。",
+
+        m2Tab: "2. 认知共振",
+        m2Title: "认知共振与心流追踪技术",
+        m2Detail: "量化研究开发者的心流高度、操作焦虑感与 AI 生成逻辑和数据准确度的共振关联性。",
+        m2Point1: "<b>心流速率指标</b>: 鼠标轨迹、敲击连贯度和响应反馈等传感器，反映精细思维深度。",
+        m2Point2: "<b>禅定静心理论</b>: 维持极低的操作焦虑状态，可显著提升 AI 输出底层代码框架的健壮程度。",
+        m2Point3: "<b>错误正向解读</b>: 拒绝挫败，将每一次报错解读为精炼提示词限制的绝佳转折点。",
+
+        m3Tab: "3. 上下文编排",
+        m3Title: "提示词上下文与审美意境精心编排",
+        m3Detail: "掌握“意境、色彩、氛围与宏观约束”提示法则，取代死板单一的业务指令，激发大模型的极致创造极限。",
+        m3Point1: "<b>意境边界框定</b>: 精确界定视觉设计系统的整体调性和核心色彩代币边界。",
+        m3Point2: "<b>多智能体拟人化</b>: 赋予 AI 极具专业性的行为模型，输出标准且可预测的高保真架构方案。",
+        m3Point3: "<b>输出合同契约</b>: 广泛使用 JSON Schema 等标准化模型，无缝接入企业生产管线。",
+
+        m4Tab: "4. 极致视觉美学",
+        m4Title: "美学底色与未来人机界面规范",
+        m4Detail: "合格的工程交付绝不仅止于零运行错误。真正的精髓在于像素间距、视觉弹性和符合直觉的动态反馈。",
+        m4Point1: "<b>流动美学代币</b>: 彻底抛弃硬编码像素，采用基于视口比例的自适应高动态空间规划。",
+        m4Point2: "<b>零延迟视觉过渡</b>: 根据外界环境光自然过渡黑暗/明亮视觉模式，减轻眼睛负担。",
+        m4Point3: "<b>直觉至上 UI</b>: 奉行极致极简主义，仅展示符合人类最原始操作直觉的高频触点。",
+
+        m5Tab: "5. 2030未来路线",
+        m5Title: "走向 2030 编程消亡与氛围操纵路线图",
+        m5Detail: "勾勒出软件工程从被动代码补全走向多智能体集群编排以及最终脑机思想编译演进的时间表。",
+        m5Point1: "<b>第一阶段: 意图媒介融合</b>: 深度融合多模态语音和实时手势交互，随声随手变换界面。",
+        m5Point2: "<b>第二阶段: 智能体自治集群</b>: 充当系统架构师角色，调度庞大智能体群独立完成微服务开发。",
+        m5Point3: "<b>第三阶段: 意识直接编译</b>: 通过脑机接口（BCI）捕获高维脑电波，直接零阻碍生成云端系统。"
       },
       JA: {
         brand: "AI バイブコーディング",
-        tagline: "直感、バイブス、 tender AI と共に開発する、新しいコードエンジニアリングの形",
+        tagline: "直感的な共創と高度なAIエージェントによる次世代ソフトウェア開発パラダイม",
         heroTitle: "バイブスの速度でコードを紡ぐ",
-        heroSubtitle: "次世代のパラダイムにおいて、最大のボトルネックはコードの構文ではありません。それはあなたの想像力、審美眼、และ AI と調和させる感情の波（バイブス）です。",
-        exploreBtn: "システムを探求する",
-        tabPlayground: "バイブス・シミュレータ",
-        tabSetup: "環境構築ガイド (shadcn/ui)",
-        vibeConfigurator: "バイブス設定パネル",
+        heroSubtitle: "人工知能と共創する新しいエンジニアリングの世界において、最大の障壁は退屈な構文やコンパイルの制約ではありません。必要なのはあなたの独創的な創造力、最高峰のデザイン基準、และ AI と同期させる感情（バイブス）の純度です。",
+        exploreBtn: "システム工学の探索",
+        tabPlayground: "認知バイブス・シミュレータ",
+        tabSetup: "アーキテクチャ設計ガイド (shadcn/ui)",
+        vibeConfigurator: "感情同調パラメーター調整器",
         vibeSelectorLabel: "バイブスのスタイルを選択 (Choose Vibe Style):",
-        vibeIntensity: "カオスファクター (Chaos Factor):",
-        vibeSpeed: "シンクスピード (Sync Speed):",
-        btnSimulate: "バイブスからコードを生成する",
-        terminalTitle: "バイブス・コンソール・ターミナル v1.0.5",
-        explainFolderStructure: "なぜ /components/ui フォルダが重要なのか？",
-        explainFolderDesc: "shadcn/ui は、コンポーネントをパッケージ化された外部ライブラリとして扱うのではなく、ソースコードとして直接プロジェクト内に配置する設計思想を持っています。これにより開発者が完全な制御権を握り、チーム独自の調整を自由に行うことができます。",
-        stepTitle: "shadcn CLI、Tailwind、TypeScript を用いたステップバイステップ環境構築手順",
-        step1: "1. 開発ディレクトリの初期化",
-        step1Desc: "最新の TypeScript サポートを備えたプロジェクト構成を構築します。",
+        vibeIntensity: "カオスファクター（思考の揺らぎ）:",
+        vibeSpeed: "応答同期レイテンシ（シンクスピード）:",
+        btnSimulate: "バイブス制御セッションを開始",
+        terminalTitle: "ニューラルソースコード自動生成エミュレータ v1.1.0",
+        explainFolderStructure: "エンタープライズ開発において /components/ui フォルダが最も優先される本質的理由",
+        explainFolderDesc: "shadcn/ui 独自の思想は、コンポーネントをパッケージ管理（NPM）経由で配布せず、そのままローカルのソースコードとしてリポジトリに展開することにあります。`@/components/ui` フォルダ配下にコードを置くことで、あなたはすべての所有権を手に入れ、将来の予期せぬアップデートによる衝突を完全に防ぎつつ自由自在にカスタマイズを行えます。",
+        stepTitle: "shadcn CLI、Tailwind CSS、および TypeScript を連携させる高度環境構築ステップ",
+        step1: "1. 超高速フロントエンド環境のセットアップ (Vite + React)",
+        step1Desc: "最新の厳格な TypeScript エラー検知コンパイラを搭載した、最適化済みの高速 React テンプレート環境を自動構築します。",
         step2: "2. shadcn/ui の初期化設定",
-        step2Desc: "CLI スクリプトを用いて、デザインシステム、トークン、および標準フォルダを自動生成します。",
-        step3: "3. カスタムコンポーネントの配置",
-        step3Desc: "作成した再利用可能なコンポーネントをフォルダ配下に綺麗に設置します。",
-        copyBtn: "コードをコピー",
-        copied: "コピーしました！"
+        step2Desc: "CLI スクリプトを実行し、デザインシステム用 CSS 変数、ディレクトリ、และ テーマルールを自動設定します。",
+        step3: "3. コアユーティリティ関数および環境切り替え用コンポーネントの適用",
+        step3Desc: "Tailwind クラス名統合用のヘルパー（cn関数）、システム全域のテーマ切替トグル、และ アニメーション用の拡張キーフレームを実装ディレクトリへ安全に導入します。",
+        copyBtn: "コードをクリップボードにコピー",
+        copied: "コピーを保存しました！",
+
+        // Ecosystem New Menu Translations (JA)
+        ecoTitle: "AI バイブコーディング: 5次元ディープダイブ",
+        ecoSubtitle: "アーキテクチャ分析、コンテキスト編成、認知共鳴、および将来ビジョンの完全解説。",
+        m1Tab: "1. バイブスマニフェスト",
+        m1Title: "Vibe Coder 哲学と宣言",
+        m1Detail: "退屈な構文解析時代から直感時代へのパラダイムシフト。コードは単に、人間の情熱、ビジョン、審美眼の物理的副産物です。",
+        m1Point1: "<b>構文よりフロー重視</b>: 構文エラーを恐れず、認知の初期段階における深い「集中（フロー）」状態を優先。",
+        m1Point2: "<b>共創フィードバック</b>: デザインシステムは、人間の想像力とAIコンパイラ間の動的な美的ループである。",
+        m1Point3: "<b>エラーの受容</b>: エラーやバグを障害と捉えず、より良い制限を提示するための道標として活用する。",
+
+        m2Tab: "2. 認知共鳴",
+        m2Title: "認知共鳴と脳フロー状態センサ",
+        m2Detail: "エンジニアの集中度、入力時の焦燥レベルが AI 出力のデータ整合性とどのように共鳴するかを分析。",
+        m2Point1: "<b>フロー状態トラッキング</b>: マウス軌跡の速度や打鍵リズムに基づき、認知フローを検出。",
+        m2Point2: "<b>静寂（ゼン）コーディング</b>: 認知摩擦を極限まで下げることで、AIが生成する基本構成の堅牢度を向上。",
+        m2Point3: "<b>エラー思考の正常化</b>: バグ検出をゲームのように肯定的に受容し、指示の最適化へ役立てる。",
+
+        m3Tab: "3. コンテキスト編成",
+        m3Title: "意図とコンテキストの高度な編成 (Orchestration)",
+        m3Detail: "単なる機械的仕様ではなく、「トーン、美、構造的制約」を定義する表現力豊かなプロンプト工学のルール。",
+        m3Point1: "<b>美的スコープの境界定義</b>: 視覚的な雰囲気やパレットトークンの範囲を正確に制御。",
+        m3Point2: "<b>高忠実なモデル行動設定</b>: AI エージェントのペルソナ役割を最適化し、安全なコード構造を出力させる。",
+        m3Point3: "<b>構造化スキーマ連携</b>: JSON/TypeScript 等の明確なコントラクトを用い、即時デプロイをサポート。",
+
+        m4Tab: "4. 美的デザイン基準",
+        m4Title: "美学と次世代インターフェース標準",
+        m4Detail: "優秀なプロダクトは「単なるバグゼロ」に留まりません。重量、弾力、そして直感的な余白、自然な反応を内包します。",
+        m4Point1: "<b>流動トークン (Fluid Tokens)</b>: 静的ピクセル値からの脱却。アスペクト比に応じた相対空間設計。",
+        m4Point2: "<b>超滑らかな切り替え</b>: 目の疲労を低減するため、周囲の明暗環境に同期するシームレスな移行アニメ。",
+        m4Point3: "<b>直感UIデザイン</b>: 極限のミニマリズム。人間の直感的なジェスチャーに最適化したインターフェース。",
+
+        m5Tab: "5. 2030未来ロードマップ",
+        m5Title: "コードの消滅、バイブス操縦へ向かう2030年へのロードマップ",
+        m5Detail: "静的な自動補完コーディングから、マルチエージェントオーケストレーション、そして思考の直接コンパイルへ。",
+        m5Point1: "<b>第1フェーズ: 音声と視覚融合</b>: 音声フィードバックとキャンバス操作をリアルタイム統合。",
+        m5Point2: "<b>第2フェーズ: 自律エージェント群</b>: 役割分担された独立システムが、互いに調整しながらマイクロサービス開発を完遂。",
+        m5Point3: "<b>第3フェーズ: 脳波直接コンパイル (Thought Compilation)</b>: BCI を用い、思考波から即座にクラウドプラットフォームを起動。"
       }
     };
 
@@ -752,6 +979,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       initTheme();
       initBackgroundPointer();
       updateLanguageUI();
+      switchEcoMenu('manifesto'); // Initialize active eco deep-dive menu
     };
 
     // Scroll Helper
@@ -781,6 +1009,66 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       }
     }
 
+    // Interactive 5 Ecosystem Menus Selector Logic
+    function switchEcoMenu(menuId) {
+      ecoMenu = menuId;
+      
+      // Update UI active buttons
+      document.querySelectorAll('.eco-menu-btn').forEach(btn => {
+        btn.className = "eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50";
+      });
+
+      const activeBtn = document.getElementById(`eco-btn-${menuId}`);
+      if (activeBtn) {
+        activeBtn.className = "eco-menu-btn text-left p-4.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 text-indigo-700 dark:text-indigo-400 font-semibold shadow-sm";
+      }
+
+      // Render localized content of chosen section
+      updateEcoContentUI();
+    }
+
+    function updateEcoContentUI() {
+      const trans = TRANSLATIONS[currentLang];
+      const titleEl = document.getElementById('eco-display-title');
+      const descEl = document.getElementById('eco-display-desc');
+      const p1El = document.getElementById('eco-extra-p1');
+      const p2El = document.getElementById('eco-extra-p2');
+      const p3El = document.getElementById('eco-extra-p3');
+
+      if (ecoMenu === 'manifesto') {
+        titleEl.innerHTML = `<div class="p-2 rounded-xl bg-indigo-500/10 text-indigo-500 mr-1 shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></div> ${trans.m1Title}`;
+        descEl.innerText = trans.m1Detail;
+        p1El.innerHTML = trans.m1Point1;
+        p2El.innerHTML = trans.m1Point2;
+        p3El.innerHTML = trans.m1Point3;
+      } else if (ecoMenu === 'resonance') {
+        titleEl.innerHTML = `<div class="p-2 rounded-xl bg-pink-500/10 text-pink-500 mr-1 shrink-0"><i data-lucide="activity" class="w-5 h-5"></i></div> ${trans.m2Title}`;
+        descEl.innerText = trans.m2Detail;
+        p1El.innerHTML = trans.m2Point1;
+        p2El.innerHTML = trans.m2Point2;
+        p3El.innerHTML = trans.m2Point3;
+      } else if (ecoMenu === 'context') {
+        titleEl.innerHTML = `<div class="p-2 rounded-xl bg-amber-500/10 text-amber-500 mr-1 shrink-0"><i data-lucide="music" class="w-5 h-5"></i></div> ${trans.m3Title}`;
+        descEl.innerText = trans.m3Detail;
+        p1El.innerHTML = trans.m3Point1;
+        p2El.innerHTML = trans.m3Point2;
+        p3El.innerHTML = trans.m3Point3;
+      } else if (ecoMenu === 'aesthetics') {
+        titleEl.innerHTML = `<div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 mr-1 shrink-0"><i data-lucide="palette" class="w-5 h-5"></i></div> ${trans.m4Title}`;
+        descEl.innerText = trans.m4Detail;
+        p1El.innerHTML = trans.m4Point1;
+        p2El.innerHTML = trans.m4Point2;
+        p3El.innerHTML = trans.m4Point3;
+      } else if (ecoMenu === 'roadmap') {
+        titleEl.innerHTML = `<div class="p-2 rounded-xl bg-sky-500/10 text-sky-500 mr-1 shrink-0"><i data-lucide="milestone" class="w-5 h-5"></i></div> ${trans.m5Title}`;
+        descEl.innerText = trans.m5Detail;
+        p1El.innerHTML = trans.m5Point1;
+        p2El.innerHTML = trans.m5Point2;
+        p3El.innerHTML = trans.m5Point3;
+      }
+      lucide.createIcons();
+    }
+
     // Theme Switch Logic
     function initTheme() {
       const toggle = document.getElementById('theme-toggle');
@@ -803,24 +1091,6 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
         icon.setAttribute('data-lucide', 'sun');
       }
       lucide.createIcons();
-    }
-
-    // Dynamic Font Size adjustment functions
-    function adjustFontSize(direction) {
-      const minScale = 80;
-      const maxScale = 140;
-      const step = 10;
-      let newScale = currentFontSize + (direction * step);
-      if (newScale >= minScale && newScale <= maxScale) {
-        currentFontSize = newScale;
-        document.documentElement.style.fontSize = `${currentFontSize}%`;
-      }
-    }
-
-    // Reset Font size state
-    function resetFontSize() {
-      currentFontSize = 100;
-      document.documentElement.style.fontSize = '100%';
     }
 
     // Language Switching Selector Menu (z-[120])
@@ -866,7 +1136,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       const trans = TRANSLATIONS[currentLang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (trans[key]) el.innerText = trans[key];
+        if (trans[key]) el.innerHTML = trans[key];
       });
 
       // Update Vibe descriptions
@@ -875,6 +1145,9 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
         const key = el.getAttribute('data-vibe-i18n');
         if (vibeTrans[key]) el.innerText = vibeTrans[key];
       });
+
+      // Update Eco dynamic panel texts as well
+      updateEcoContentUI();
 
       // Update Terminal Info depending on language status
       if (!isSimulating) {
@@ -918,7 +1191,17 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       chaos = parseInt(val);
     }
 
-    // Update speed response label
+    // Font Sizing adjust functionality without disturbing layout
+    function adjustFontSize(val) {
+      currentFontSize = Math.max(80, Math.min(140, currentFontSize + (val * 10)));
+      document.documentElement.style.fontSize = `${currentFontSize}%`;
+    }
+
+    function resetFontSize() {
+      currentFontSize = 100;
+      document.documentElement.style.fontSize = `100%`;
+    }
+
     function updateSpeed(val) {
       document.getElementById('speed-val').innerText = `${val}s response`;
       syncSpeed = parseInt(val);
