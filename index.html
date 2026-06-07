@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Vibe Coding Showcase</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: {
+              850: '#111827',
+              950: '#030712',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles for Animations & Background Blobs -->
+  <style>
+    @keyframes moveHorizontal {
+      0% { transform: translateX(-50%) translateY(-10%); }
+      50% { transform: translateX(50%) translateY(10%); }
+      100% { transform: translateX(-50%) translateY(-10%); }
+    }
+    @keyframes moveInCircle {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes moveVertical {
+      0% { transform: translateY(-50%); }
+      50% { transform: translateY(50%); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .animate-first {
+      animation: moveVertical 30s ease infinite;
+    }
+    .animate-second {
+      animation: moveInCircle 20s reverse infinite;
+    }
+    .animate-third {
+      animation: moveInCircle 40s linear infinite;
+    }
+    .animate-fourth {
+      animation: moveHorizontal 40s ease infinite;
+    }
+    .animate-fifth {
+      animation: moveInCircle 20s ease infinite;
+    }
+
+    /* Beautiful custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+
+    /* CSS custom variables for dynamic color changing */
+    :root {
+      --gradient-background-start: rgb(12, 10, 20);
+      --gradient-background-end: rgb(2, 6, 23);
+      --first-color: 99, 102, 241;
+      --second-color: 168, 85, 247;
+      --third-color: 236, 72, 153;
+      --fourth-color: 59, 130, 246;
+      --fifth-color: 14, 165, 233;
+      --pointer-color: 139, 92, 246;
+      --size: 80%;
+      --blending-value: screen;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-500 relative bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+
+  <!-- BACKGROUND GRADIENT ANIMATION (Fixed at z-0) -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[linear-gradient(40deg,var(--gradient-background-start),var(--gradient-background-end))]">
+    <!-- SVG Blob Gooey Filter -->
+    <svg class="hidden">
+      <defs>
+        <filter id="blurMe">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    
+    <!-- Blobs Container -->
+    <div id="gradients-container" class="absolute inset-0 w-full h-full [filter:url(#blurMe)_blur(45px)]">
+      <div class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--first-color),_0.75)_0,_rgba(var(--first-color),_0)_55%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:center_center] animate-first opacity-90"></div>
+      <div class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--second-color),_0.7)_0,_rgba(var(--second-color),_0)_55%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-200px)] animate-second opacity-90"></div>
+      <div class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--third-color),_0.7)_0,_rgba(var(--third-color),_0)_55%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%+200px)] animate-third opacity-80"></div>
+      <div class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--fourth-color),_0.65)_0,_rgba(var(--fourth-color),_0)_55%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-150px)] animate-fourth opacity-80"></div>
+      <div class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--fifth-color),_0.75)_0,_rgba(var(--fifth-color),_0)_55%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)] [transform-origin:calc(50%-400px)_calc(50%+400px)] animate-fifth opacity-95"></div>
+
+      <!-- Mouse Interactive Pointer Follower -->
+      <div id="interactive-pointer" class="absolute [background:radial-gradient(circle_at_center,_rgba(var(--pointer-color),_0.75)_0,_rgba(var(--pointer-color),_0)_50%)_no-repeat] [mix-blend-mode:var(--blending-value)] w-96 h-96 -top-48 -left-48 opacity-90 pointer-events-none transition-opacity duration-300"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER BAR (Super High z-[100]) -->
+  <header class="sticky top-0 z-[100] backdrop-blur-md bg-white/75 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-900 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo / Identity -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-pink-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span data-i18n="brand" class="font-bold text-lg bg-gradient-to-r from-slate-900 via-indigo-950 to-indigo-800 dark:from-white dark:via-slate-100 dark:to-slate-300 bg-clip-text text-transparent">AI Vibe Coding</span>
+          <p data-i18n="tagline" class="text-[9px] text-indigo-600 dark:text-indigo-400 font-semibold tracking-wider uppercase -mt-0.5 hidden sm:block">The era of building software through raw vibes, intuition, and AI</p>
+        </div>
+      </div>
+
+      <!-- Controls Wrapper (Language, Font Size, Divider, Theme Palette, DarkMode) -->
+      <div class="flex items-center gap-3 ml-auto flex-wrap sm:flex-nowrap">
+        
+        <!-- Font Size adjustment controls -->
+        <div class="flex items-center gap-1 p-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-sm">
+          <button onclick="adjustFontSize(-1)" class="w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-850 transition-all cursor-pointer" title="ลดขนาดตัวอักษร (A-)">A-</button>
+          <button onclick="resetFontSize()" class="w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-indigo-500 hover:bg-slate-100 dark:hover:bg-slate-850 transition-all cursor-pointer" title="ขนาดอักษรเริ่มต้น (A)">A</button>
+          <button onclick="adjustFontSize(1)" class="w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-850 transition-all cursor-pointer" title="เพิ่มขนาดตัวอักษร (A+)">A+</button>
+        </div>
+
+        <div class="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+        <!-- Dynamic Theme Palette Dot Selector -->
+        <div class="flex items-center gap-1.5 p-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-sm" title="Vibe Background Palette">
+          <button id="palette-dot-cosmic" onclick="setThemePalette('cosmic')" class="palette-dot w-5 h-5 rounded-full bg-gradient-to-tr from-indigo-500 to-pink-500 cursor-pointer focus:outline-none transition-all hover:scale-110 ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900" title="Cosmic Nebula"></button>
+          <button id="palette-dot-sunset" onclick="setThemePalette('sunset')" class="palette-dot w-5 h-5 rounded-full bg-gradient-to-tr from-rose-500 to-orange-400 cursor-pointer focus:outline-none transition-all hover:scale-110" title="Sunset Cozy"></button>
+          <button id="palette-dot-emerald" onclick="setThemePalette('emerald')" class="palette-dot w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-500 to-cyan-400 cursor-pointer focus:outline-none transition-all hover:scale-110" title="Zen Emerald"></button>
+          <button id="palette-dot-cyber" onclick="setThemePalette('cyber')" class="palette-dot w-5 h-5 rounded-full bg-gradient-to-tr from-fuchsia-500 to-yellow-400 cursor-pointer focus:outline-none transition-all hover:scale-110" title="Cyber Neon"></button>
+        </div>
+
+        <div class="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+        <!-- Language Switcher Container (z-[120]) -->
+        <div class="relative z-[120]" id="language-dropdown-container">
+          <button id="lang-btn" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-850 transition-all shadow-sm cursor-pointer">
+            <i data-lucide="globe" class="w-4 h-4 text-indigo-500 animate-pulse"></i>
+            <span id="current-lang-label">🇹🇭 TH</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="lang-chevron"></i>
+          </button>
+          
+          <!-- Dropdown List -->
+          <div id="lang-menu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-2xl overflow-hidden animate-in fade-in-50 duration-200">
+            <div class="p-1.5 space-y-0.5">
+              <button onclick="changeLanguage('TH')" class="lang-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer">
+                <div class="flex items-center gap-2"><span>🇹🇭</span> <span>ภาษาไทย</span></div>
+                <i data-lucide="check" class="w-4 h-4 text-indigo-500 hidden" id="check-TH"></i>
+              </button>
+              <button onclick="changeLanguage('EN')" class="lang-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer">
+                <div class="flex items-center gap-2"><span>🇺🇸</span> <span>English</span></div>
+                <i data-lucide="check" class="w-4 h-4 text-indigo-500 hidden" id="check-EN"></i>
+              </button>
+              <button onclick="changeLanguage('CN')" class="lang-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer">
+                <div class="flex items-center gap-2"><span>🇨🇳</span> <span>中文 (Chinese)</span></div>
+                <i data-lucide="check" class="w-4 h-4 text-indigo-500 hidden" id="check-CN"></i>
+              </button>
+              <button onclick="changeLanguage('JA')" class="lang-option w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer">
+                <div class="flex items-center gap-2"><span>🇯🇵</span> <span>日本語 (Japanese)</span></div>
+                <i data-lucide="check" class="w-4 h-4 text-indigo-500 hidden" id="check-JA"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-5 w-[1px] bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
+
+        <!-- Theme Toggle Switcher -->
+        <div id="theme-toggle" class="flex w-16 h-8 p-1 rounded-full cursor-pointer transition-all duration-300 bg-slate-950 border border-slate-800 dark:bg-slate-950 dark:border-slate-800" role="button" tabindex="0">
+          <div class="flex justify-between items-center w-full relative">
+            <div id="theme-toggle-knob" class="flex justify-center items-center w-6 h-6 rounded-full transition-all duration-300 z-10 bg-indigo-600">
+              <i id="theme-icon" data-lucide="moon" class="w-3.5 h-3.5 text-white"></i>
+            </div>
+            <div class="absolute inset-y-0 left-0 right-0 flex justify-between items-center px-1 pointer-events-none opacity-40">
+              <i data-lucide="moon" class="w-3.5 h-3.5 text-slate-400"></i>
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-slate-500"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SCROLLABLE WRAPPER (Above background) -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <!-- Hero Header Banner -->
+    <section class="text-center py-16 sm:py-24 max-w-4xl mx-auto">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-indigo-200 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-6 animate-bounce">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        <span>THE FUTURE IS VIBE-DRIVEN</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6">
+        <span data-i18n="heroTitle" class="block bg-gradient-to-b from-slate-900 via-slate-800 to-slate-950 dark:from-white dark:via-slate-100 dark:to-slate-300 bg-clip-text text-transparent leading-tight">เขียนโค้ดด้วยคลื่นพลังบวก</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 mt-1 leading-normal pb-2">AI Vibe Coding</span>
+      </h1>
+
+      <p data-i18n="heroSubtitle" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-650 dark:text-slate-300 leading-relaxed mb-8">เพราะสิ่งที่สำคัญที่สุดในยุคถัดไปไม่ใช่ไวยากรณ์ภาษาคอมพิวเตอร์ แต่เป็นจินตนาการ วิสัยทัศน์ และการประคองคลื่นอารมณ์ของคุณ (Vibe) ให้ไหลลื่นร่วมกับ AI</p>
+
+      <button onclick="scrollToFeatures()" class="mx-auto px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-lg hover:shadow-indigo-500/20 active:scale-95 flex items-center gap-2 cursor-pointer">
+        <span data-i18n="exploreBtn">Explore Ecosystem</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </section>
+
+    <!-- Tab Switching Menu -->
+    <div id="features-container" class="flex items-center justify-center mb-10">
+      <div class="p-1 rounded-2xl bg-slate-200/60 dark:bg-slate-900/60 border border-slate-300/40 dark:border-slate-800 backdrop-blur-sm flex flex-wrap gap-1">
+        <button id="tab-playground-btn" onclick="switchTab('playground')" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-md cursor-pointer">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span data-i18n="tabPlayground">ห้องทดลอง Vibe Simulator</span>
+        </button>
+        <button id="tab-setup-btn" onclick="switchTab('setup')" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-650 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span data-i18n="tabSetup">คู่มือการจัดเตรียมระบบ (shadcn/ui)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: VIBE PLAYGROUND SIMULATOR -->
+    <div id="tab-playground-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in duration-300">
+      
+      <!-- Left Config Panel -->
+      <div class="lg:col-span-5 p-6 rounded-3xl border border-slate-200/80 dark:border-slate-900 bg-white/70 dark:bg-slate-950/60 backdrop-blur-md shadow-xl">
+        <div class="flex items-center gap-2 mb-6">
+          <i data-lucide="settings" class="w-5 h-5 text-indigo-500"></i>
+          <h3 class="font-bold text-lg" data-i18n="vibeConfigurator">Vibe Configurator</h3>
+        </div>
+
+        <!-- Choice Elements -->
+        <div class="space-y-4 mb-6">
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest" data-i18n="vibeSelectorLabel">เลือกสไตล์คลื่นพลัง (Choose Vibe Style):</label>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button onclick="selectVibe('cyber')" id="vibe-cyber" class="vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 text-indigo-700 dark:text-indigo-400 shadow-sm">
+              <span class="text-lg">⚡</span>
+              <span data-vibe-i18n="cyber">Cyberpunk Glow (แสงนีออนขบถ)</span>
+            </button>
+            <button onclick="selectVibe('organic')" id="vibe-organic" class="vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+              <span class="text-lg">🍃</span>
+              <span data-vibe-i18n="organic">Organic Natural (พฤกษาและแสงธรรมชาติ)</span>
+            </button>
+            <button onclick="selectVibe('nordic')" id="vibe-nordic" class="vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+              <span class="text-lg">❄️</span>
+              <span data-vibe-i18n="nordic">Nordic Frost (ความสงบสุขุมแถบสแกนดิเนเวีย)</span>
+            </button>
+            <button onclick="selectVibe('vapor')" id="vibe-vapor" class="vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50">
+              <span class="text-lg">🌴</span>
+              <span data-vibe-i18n="vapor">Vaporwave Retro (สีสันวันวานยุคดิจิทัล)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chaos Factor -->
+        <div class="space-y-2 mb-6">
+          <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+            <span data-i18n="vibeIntensity">ความเข้มข้นของอารมณ์ (Chaos Factor):</span>
+            <span id="chaos-val" class="text-indigo-500 font-mono text-sm">65%</span>
+          </div>
+          <input type="range" id="chaos-input" min="10" max="100" value="65" oninput="updateChaos(this.value)" class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+        </div>
+
+        <!-- Sync Speed -->
+        <div class="space-y-2 mb-8">
+          <div class="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+            <span data-i18n="vibeSpeed">ความเร็วของลูปตอบสนอง (Sync Speed):</span>
+            <span id="speed-val" class="text-indigo-500 font-mono text-sm">4s response</span>
+          </div>
+          <input type="range" id="speed-input" min="1" max="10" value="4" oninput="updateSpeed(this.value)" class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+        </div>
+
+        <!-- Simulate Button -->
+        <button onclick="runVibeSimulation()" id="simulate-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white font-bold transition-all shadow-md active:scale-98 flex items-center justify-center gap-2 cursor-pointer">
+          <i id="simulate-icon" data-lucide="play" class="w-4 h-4"></i>
+          <span id="simulate-btn-text" data-i18n="btnSimulate">เริ่มต้นเขียนด้วย Vibe</span>
+        </button>
+      </div>
+
+      <!-- Right Sandbox Terminal -->
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl border border-slate-200/80 dark:border-slate-900 bg-slate-950 shadow-2xl overflow-hidden">
+          <div class="bg-slate-900 px-5 py-3 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4.5 h-4.5 text-indigo-400"></i>
+              <span data-i18n="terminalTitle" class="text-xs text-slate-400 font-mono font-medium">หน้าต่างจำลองระบบประมวลผล Vibe Terminal v1.0.5</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+            </div>
+          </div>
+          
+          <div class="p-6 font-mono text-sm min-h-[350px] text-slate-300 overflow-y-auto space-y-4 select-text">
+            <!-- Simulated Code Placeholder -->
+            <pre id="terminal-output" class="whitespace-pre-wrap leading-relaxed"><code class="text-slate-500">// Configure your vibe parameters and click "Generate Code" to start simulating the neural programming loop.</code></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: MANUAL INITIALIZATION (SHADCN/UI SETUP) -->
+    <div id="tab-setup-content" class="hidden max-w-4xl mx-auto space-y-8 animate-in fade-in duration-300">
+      
+      <!-- Why components/ui panel -->
+      <div class="p-6 rounded-3xl border border-indigo-100 dark:border-indigo-950/60 bg-indigo-50/30 dark:bg-indigo-950/10 backdrop-blur-md">
+        <div class="flex gap-4">
+          <div class="p-3 bg-indigo-100 dark:bg-indigo-900/60 rounded-2xl h-fit">
+            <i data-lucide="folder-tree" class="w-6 h-6 text-indigo-600 dark:text-indigo-400"></i>
+          </div>
+          <div class="space-y-2">
+            <h3 data-i18n="explainFolderStructure" class="font-bold text-slate-900 dark:text-slate-100">ทำไมโฟลเดอร์ /components/ui ถึงมีความสำคัญสูงสุด?</h3>
+            <p data-i18n="explainFolderDesc" class="text-sm text-slate-650 dark:text-slate-300 leading-relaxed">สถาปัตยกรรมของ shadcn/ui ออกแบบมาเพื่อมอบกรรมสิทธิ์และสิทธิ์ขาดในการควบคุมซอร์สโค้ดให้แก่นักพัฒนา โดยการวางไฟล์ส่วนประกอบพื้นฐานทั้งหมดไว้ในโฟลเดอร์เดียวกัน ทำให้อ้างอิงพาธ `@/components/ui/...` ได้อย่างเป็นระบบ ง่ายต่อการปรับแต่งหน้าตาหรือพฤกษาในระดับองค์กร และป้องกันปัญหาระบบพังจากการอัปเกรดภายนอก</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Steps List -->
+      <div class="space-y-6">
+        <h2 class="text-xl font-bold border-b border-slate-200 dark:border-slate-900 pb-2 flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-indigo-500"></i>
+          <span data-i18n="stepTitle">ขั้นตอนการสร้างโปรเจกต์ด้วย shadcn CLI, Tailwind & TypeScript</span>
+        </h2>
+
+        <!-- Step 1 -->
+        <div class="space-y-3">
+          <div>
+            <h3 data-i18n="step1" class="font-bold text-base text-slate-800 dark:text-slate-200">1. เริ่มต้นโครงสร้างโปรเจกต์</h3>
+            <p data-i18n="step1Desc" class="text-sm text-slate-500">ใช้คำสั่งสร้างแอปพลิเคชันเวอร์ชันใหม่ล่าสุดที่เปิดใช้งาน TypeScript เป็นค่าเริ่มต้น</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
+            <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+              <span class="text-xs text-slate-400 font-mono">Terminal Command</span>
+              <button onclick="copySnippet('cmd-vite')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
+              </button>
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <pre id="cmd-vite" class="text-xs text-slate-300 font-mono leading-relaxed select-all">npm create vite@latest my-vibe-app -- --template react-ts</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="space-y-3">
+          <div>
+            <h3 data-i18n="step2" class="font-bold text-base text-slate-800 dark:text-slate-200">2. ติดตั้งและเริ่มใช้งาน shadcn/ui</h3>
+            <p data-i18n="step2Desc" class="text-sm text-slate-505">เรียกใช้เครื่องมือสร้างระบบโครงสร้างหลักและโฟลเดอร์ส่วนประกอบอำนวยความสะดวกทั้งหมด</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
+            <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+              <span class="text-xs text-slate-400 font-mono">Terminal Command</span>
+              <button onclick="copySnippet('cmd-shadcn')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
+              </button>
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <pre id="cmd-shadcn" class="text-xs text-slate-300 font-mono leading-relaxed select-all">npx shadcn-ui@latest init</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="space-y-3">
+          <div>
+            <h3 data-i18n="step3" class="font-bold text-base text-slate-800 dark:text-slate-200">3. คัดลอกโค้ดส่วนประกอบที่ใช้ในหน้าเว็บบนโฟลเดอร์ของคุณ</h3>
+            <p data-i18n="step3Desc" class="text-sm text-slate-505">บันทึกไฟล์โค้ดสำหรับนำไปเรียกใช้งานซ้ำอย่างเป็นระเบียบ</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- Code Block 1 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
+              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+                <span class="text-xs text-slate-400 font-mono">components/ui/theme-toggle.tsx</span>
+                <button onclick="copySnippet('code-theme-toggle')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
+                </button>
+              </div>
+              <div class="p-4 overflow-x-auto max-h-64 overflow-y-auto">
+                <pre id="code-theme-toggle" class="text-xs text-slate-300 font-mono leading-relaxed select-all">"use client"
+
+import { useState } from "react"
+import { Moon, Sun } from "lucide-react"
+import { cn } from "@/lib/utils"
+
+interface ThemeToggleProps {
+  className?: string
+}
+
+export function ThemeToggle({ className }: ThemeToggleProps) {
+  const [isDark, setIsDark] = useState(true)
+
+  return (
+    <div
+      className={cn(
+        "flex w-16 h-8 p-1 rounded-full cursor-pointer transition-all duration-300",
+        isDark 
+          ? "bg-zinc-950 border border-zinc-800" 
+          : "bg-white border border-zinc-200",
+        className
+      )}
+      onClick={() => setIsDark(!isDark)}
+      role="button"
+      tabIndex={0}
+    >
+      <div className="flex justify-between items-center w-full">
+        <div
+          className={cn(
+            "flex justify-center items-center w-6 h-6 rounded-full transition-transform duration-300",
+            isDark 
+              ? "transform translate-x-0 bg-zinc-800" 
+              : "transform translate-x-8 bg-gray-200"
+          )}
+        >
+          {isDark ? (
+            <Moon className="w-4 h-4 text-white" strokeWidth={1.5} />
+          ) : (
+            <Sun className="w-4 h-4 text-gray-700" strokeWidth={1.5} />
+          )}
+        </div>
+        <div
+          className={cn(
+            "flex justify-center items-center w-6 h-6 rounded-full transition-transform duration-300",
+            isDark 
+              ? "bg-transparent" 
+              : "transform -translate-x-8"
+          )}
+        >
+          {isDark ? (
+            <Sun className="w-4 h-4 text-gray-500" strokeWidth={1.5} />
+          ) : (
+            <Moon className="w-4 h-4 text-black" strokeWidth={1.5} />
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}</pre>
+              </div>
+            </div>
+
+            <!-- Code Block 2 -->
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-850 bg-slate-900 dark:bg-black overflow-hidden shadow-lg">
+              <div class="bg-slate-950 px-4 py-3 flex items-center justify-between border-b border-slate-850">
+                <span class="text-xs text-slate-400 font-mono">tailwind.config.js</span>
+                <button onclick="copySnippet('code-tailwind-config')" class="flex items-center gap-1 text-xs text-slate-400 hover:text-white bg-slate-900 px-2.5 py-1 rounded-md border border-slate-800 cursor-pointer">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span data-i18n="copyBtn">คัดลอกโค้ด</span>
+                </button>
+              </div>
+              <div class="p-4 overflow-x-auto max-h-64 overflow-y-auto">
+                <pre id="code-tailwind-config" class="text-xs text-slate-300 font-mono leading-relaxed select-all">module.exports = {
+  content: ["./src/**/*.{ts,tsx}"],
+  darkMode: "class",
+  theme: {
+    extend: {
+      animation: {
+        first: "moveVertical 30s ease infinite",
+        second: "moveInCircle 20s reverse infinite",
+        third: "moveInCircle 40s linear infinite",
+        fourth: "moveHorizontal 40s ease infinite",
+        fifth: "moveInCircle 20s ease infinite",
+      },
+      keyframes: {
+        moveHorizontal: {
+          "0%": { transform: "translateX(-50%) translateY(-10%)" },
+          "50%": { transform: "translateX(50%) translateY(10%)" },
+          "100%": { transform: "translateX(-50%) translateY(-10%)" },
+        },
+        moveInCircle: {
+          "0%": { transform: "rotate(0deg)" },
+          "50%": { transform: "rotate(180deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        moveVertical: {
+          "0%": { transform: "translateY(-50%)" },
+          "50%": { transform: "translateY(50%)" },
+          "100%": { transform: "translateY(-50%)" },
+        },
+      },
+    },
+  },
+  plugins: [],
+};</pre>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer block of page -->
+  <footer class="border-t border-slate-200 dark:border-slate-900 bg-white/50 dark:bg-slate-950/50 backdrop-blur-md py-8 mt-16 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-xs text-slate-400">
+        &copy; 2026 AI Vibe Coding Portal. Crafted with 💖 using Tailwind CSS, shadcn concepts, and TypeScript structures.
+      </p>
+    </div>
+  </footer>
+
+  <!-- CLIENT SCRIPTS & LOGIC SWITCHES -->
+  <script>
+    // State management
+    let currentLang = 'TH';
+    let isDark = true;
+    let activeTab = 'playground';
+    let vibeStyle = 'cyber';
+    let chaos = 65;
+    let syncSpeed = 4;
+    let isSimulating = false;
+    let currentFontSize = 100; // Base size scale percentage (100% of standard 16px)
+
+    // Dynamic Gradient Theme Palettes Definition
+    const PALETTES = {
+      cosmic: {
+        bgStart: 'rgb(12, 10, 20)',
+        bgEnd: 'rgb(2, 6, 23)',
+        first: '99, 102, 241',
+        second: '168, 85, 247',
+        third: '236, 72, 153',
+        fourth: '59, 130, 246',
+        fifth: '14, 165, 233',
+        pointer: '139, 92, 246'
+      },
+      sunset: {
+        bgStart: 'rgb(24, 10, 15)',
+        bgEnd: 'rgb(10, 2, 8)',
+        first: '239, 68, 68',
+        second: '244, 63, 94',
+        third: '249, 115, 22',
+        fourth: '236, 72, 153',
+        fifth: '251, 146, 60',
+        pointer: '244, 63, 94'
+      },
+      emerald: {
+        bgStart: 'rgb(5, 18, 15)',
+        bgEnd: 'rgb(1, 8, 10)',
+        first: '16, 185, 129',
+        second: '5, 150, 105',
+        third: '6, 182, 212',
+        fourth: '14, 165, 233',
+        fifth: '34, 197, 94',
+        pointer: '6, 182, 212'
+      },
+      cyber: {
+        bgStart: 'rgb(10, 5, 25)',
+        bgEnd: 'rgb(2, 1, 10)',
+        first: '244, 63, 94',
+        second: '217, 70, 239',
+        third: '234, 179, 8',
+        fourth: '6, 182, 212',
+        fifth: '168, 85, 247',
+        pointer: '217, 70, 239'
+      }
+    };
+
+    // Palette Swapping Core Logic
+    function setThemePalette(name) {
+      const p = PALETTES[name];
+      if (!p) return;
+      const root = document.documentElement;
+      root.style.setProperty('--gradient-background-start', p.bgStart);
+      root.style.setProperty('--gradient-background-end', p.bgEnd);
+      root.style.setProperty('--first-color', p.first);
+      root.style.setProperty('--second-color', p.second);
+      root.style.setProperty('--third-color', p.third);
+      root.style.setProperty('--fourth-color', p.fourth);
+      root.style.setProperty('--fifth-color', p.fifth);
+      root.style.setProperty('--pointer-color', p.pointer);
+
+      // Reset indicators and set ring highlight to active selection
+      document.querySelectorAll('.palette-dot').forEach(dot => {
+        dot.classList.remove('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900');
+      });
+      const activeDot = document.getElementById(`palette-dot-${name}`);
+      if (activeDot) {
+        activeDot.classList.add('ring-2', 'ring-indigo-500', 'ring-offset-2', 'dark:ring-offset-slate-900');
+      }
+    }
+
+    // Localized Translations Dictionary
+    const TRANSLATIONS = {
+      TH: {
+        brand: "AI Vibe Coding",
+        tagline: "ยุคแห่งการพัฒนาซอฟต์แวร์ด้วยจินตนาการและปัญญาประดิษฐ์",
+        heroTitle: "เขียนโค้ดด้วยคลื่นพลังบวก",
+        heroSubtitle: "เพราะสิ่งที่สำคัญที่สุดในยุคถัดไปไม่ใช่ไวยากรณ์ภาษาคอมพิวเตอร์ แต่เป็นจินตนาการ วิสัยทัศน์ และการประคองคลื่นอารมณ์ของคุณ (Vibe) ให้ไหลลื่นร่วมกับ AI",
+        exploreBtn: "สำรวจระบบนิเวศน์",
+        tabPlayground: "ห้องทดลอง Vibe Simulator",
+        tabSetup: "คู่มือการจัดเตรียมระบบ (shadcn/ui)",
+        vibeConfigurator: "ตัวกำหนดค่า Vibe Configurator",
+        vibeSelectorLabel: "เลือกสไตล์คลื่นพลัง (Choose Vibe Style):",
+        vibeIntensity: "ความเข้มข้นของอารมณ์ (Chaos Factor):",
+        vibeSpeed: "ความเร็วของลูปตอบสนอง (Sync Speed):",
+        btnSimulate: "เริ่มต้นเขียนด้วย Vibe",
+        terminalTitle: "หน้าต่างจำลองระบบประมวลผล Vibe Terminal v1.0.5",
+        explainFolderStructure: "ทำไมโฟลเดอร์ /components/ui ถึงมีความสำคัญสูงสุด?",
+        explainFolderDesc: "สถาปัตยกรรมของ shadcn/ui ออกแบบมาเพื่อมอบกรรมสิทธิ์และสิทธิ์ขาดในการควบคุมซอร์สโค้ดให้แก่นักพัฒนา โดยการวางไฟล์ส่วนประกอบพื้นฐานทั้งหมดไว้ในโฟลเดอร์เดียวกัน ทำให้อ้างอิงพาธ `@/components/ui/...` ได้อย่างเป็นระบบ ง่ายต่อการปรับแต่งหน้าตาหรือพฤติกรรมในระดับองค์กร และป้องกันปัญหาระบบพังจากการอัปเกรดภายนอก",
+        stepTitle: "ขั้นตอนการสร้างโปรเจกต์ด้วย shadcn CLI, Tailwind & TypeScript",
+        step1: "1. เริ่มต้นโครงสร้างโปรเจกต์",
+        step1Desc: "ใช้คำสั่งสร้างแอปพลิเคชันเวอร์ชันใหม่ล่าสุดที่เปิดใช้งาน TypeScript เป็นค่าเริ่มต้น",
+        step2: "2. ติดตั้งและเริ่มใช้งาน shadcn/ui",
+        step2Desc: "เรียกใช้เครื่องมือสร้างระบบโครงสร้างหลักและโฟลเดอร์ส่วนประกอบอำนวยความสะดวกทั้งหมด",
+        step3: "3. คัดลอกโค้ดส่วนประกอบที่ใช้ในหน้าเว็บบนโฟลเดอร์ของคุณ",
+        step3Desc: "บันทึกไฟล์โค้ดสำหรับนำไปเรียกใช้งานซ้ำอย่างเป็นระเบียบ",
+        copyBtn: "คัดลอกโค้ด",
+        copied: "คัดลอกแล้ว!"
+      },
+      EN: {
+        brand: "AI Vibe Coding",
+        tagline: "The era of building software through raw vibes, intuition, and AI",
+        heroTitle: "Code at the Speed of Your Vibe",
+        heroSubtitle: "In the new paradigm, the ultimate bottleneck is no longer syntax or compilers. It is your imagination, aesthetic taste, and the energy (Vibe) you sync with AI assistants.",
+        exploreBtn: "Explore Ecosystem",
+        tabPlayground: "Vibe Simulator Playground",
+        tabSetup: "System Configuration Guide (shadcn/ui)",
+        vibeConfigurator: "Vibe Configurator",
+        vibeSelectorLabel: "Choose Vibe Style:",
+        vibeIntensity: "Vibe Intensity (Chaos Factor):",
+        vibeSpeed: "Response Speed (Sync Speed):",
+        btnSimulate: "Generate Code from Vibe",
+        terminalTitle: "Vibe Sandbox Terminal v1.0.5",
+        explainFolderStructure: "Why is the /components/ui Folder Vital?",
+        explainFolderDesc: "The shadcn/ui architecture is distinct because it doesn't distribute components as packaged NPM modules. Instead, it copies raw code directly to your local project directory. This puts complete ownership in your hands, allowing you to easily customize, refactor, and tailor styles to match your production demands.",
+        stepTitle: "Step-by-step Setup Guide with shadcn CLI, Tailwind & TypeScript",
+        step1: "1. Initialize Project Directory",
+        step1Desc: "Create a modern, high-performance web scaffold equipped with Vite and native TypeScript compiler.",
+        step2: "2. Initialize shadcn/ui System",
+        step2Desc: "Run the CLI initialization script to establish layout variables, design tokens, and standard directories.",
+        step3: "3. Implement Your Components",
+        step3Desc: "Deploy the custom components cleanly inside the components directory to establish a modular layout.",
+        copyBtn: "Copy Code",
+        copied: "Copied!"
+      },
+      CN: {
+        brand: "AI 氛围编程",
+        tagline: "凭借氛围、直觉与 AI 协同构建软件的新纪元",
+        heroTitle: "随心所欲，氛围编程",
+        heroSubtitle: "在新一代开发范式中，制约创造力的瓶颈已不再是代码语法或编译规则，而是您的想象力、美学品位，以及您与 AI 助手共同维持的灵感气场（Vibe）。",
+        exploreBtn: "探索生态系统",
+        tabPlayground: "氛围模拟沙盒",
+        tabSetup: "项目配置指南 (shadcn/ui)",
+        vibeConfigurator: "灵感参数设定",
+        vibeSelectorLabel: "选择灵感风格 (Choose Vibe Style):",
+        vibeIntensity: "混沌系数 (Chaos Factor):",
+        vibeSpeed: "同步速度 (Sync Speed):",
+        btnSimulate: "依托灵感流生成代码",
+        terminalTitle: "氛围控制终端 v1.0.5",
+        explainFolderStructure: "为什么 /components/ui 文件夹至关重要？",
+        explainFolderDesc: "shadcn/ui 的设计精髓在于放弃了传统打包的依赖库形式，转而将底层的轻量代码直接注入您的本地路径中。这种架构让您拥有完全的定制和修改主导权，防止了因上游组件库升级引发的非预期破坏。",
+        stepTitle: "使用 shadcn CLI、Tailwind 和 TypeScript 逐步搭建教程",
+        step1: "1. 初始化项目底座",
+        step1Desc: "使用带有完善 TypeScript 支持的高效脚手架一键部署基础框架。",
+        step2: "2. 初始化 shadcn/ui 脚手架",
+        step2Desc: "运行自动化配置命令行，设定全局主题设计变量并规划模块文件夹。",
+        step3: "3. 部署自定业务组件",
+        step3Desc: "将您高频复用的 UI 组件安全地放置在统筹规划的专用子目录中。",
+        copyBtn: "复制代码",
+        copied: "已复制！"
+      },
+      JA: {
+        brand: "AI バイブコーディング",
+        tagline: "直感、バイブス、 tender AI と共に開発する、新しいコードエンジニアリングの形",
+        heroTitle: "バイブスの速度でコードを紡ぐ",
+        heroSubtitle: "次世代のパラダイムにおいて、最大のボトルネックはコードの構文ではありません。それはあなたの想像力、審美眼、และ AI と調和させる感情の波（バイブス）です。",
+        exploreBtn: "システムを探求する",
+        tabPlayground: "バイブス・シミュレータ",
+        tabSetup: "環境構築ガイド (shadcn/ui)",
+        vibeConfigurator: "バイブス設定パネル",
+        vibeSelectorLabel: "バイブスのスタイルを選択 (Choose Vibe Style):",
+        vibeIntensity: "カオスファクター (Chaos Factor):",
+        vibeSpeed: "シンクスピード (Sync Speed):",
+        btnSimulate: "バイブスからコードを生成する",
+        terminalTitle: "バイブス・コンソール・ターミナル v1.0.5",
+        explainFolderStructure: "なぜ /components/ui フォルダが重要なのか？",
+        explainFolderDesc: "shadcn/ui は、コンポーネントをパッケージ化された外部ライブラリとして扱うのではなく、ソースコードとして直接プロジェクト内に配置する設計思想を持っています。これにより開発者が完全な制御権を握り、チーム独自の調整を自由に行うことができます。",
+        stepTitle: "shadcn CLI、Tailwind、TypeScript を用いたステップバイステップ環境構築手順",
+        step1: "1. 開発ディレクトリの初期化",
+        step1Desc: "最新の TypeScript サポートを備えたプロジェクト構成を構築します。",
+        step2: "2. shadcn/ui の初期化設定",
+        step2Desc: "CLI スクリプトを用いて、デザインシステム、トークン、および標準フォルダを自動生成します。",
+        step3: "3. カスタムコンポーネントの配置",
+        step3Desc: "作成した再利用可能なコンポーネントをフォルダ配下に綺麗に設置します。",
+        copyBtn: "コードをコピー",
+        copied: "コピーしました！"
+      }
+    };
+
+    const VIBE_TEXT_L10N = {
+      TH: {
+        cyber: "Cyberpunk Glow (แสงนีออนขบถ)",
+        organic: "Organic Natural (พฤกษาและแสงธรรมชาติ)",
+        nordic: "Nordic Frost (ความสงบสุขุมแถบสแกนดิเนเวีย)",
+        vapor: "Vaporwave Retro (สีสันวันวานยุคดิจิทัล)"
+      },
+      EN: {
+        cyber: "Cyberpunk Glow (High-voltage cyberpunk energy)",
+        organic: "Organic Natural (Smooth, calming earth tones)",
+        nordic: "Nordic Frost (Minimalist, quiet Scandinavian gradient)",
+        vapor: "Vaporwave Retro (Dreamy nostalgic purple pastel)"
+      },
+      CN: {
+        cyber: "赛博朋克霓虹 (Cyberpunk Glow)",
+        organic: "大自然呼吸 (Organic Natural)",
+        nordic: "北欧冷冽冰霜 (Nordic Frost)",
+        vapor: "复古蒸汽波 (Vaporwave Retro)"
+      },
+      JA: {
+        cyber: "サイバーパンク・ネオン (Cyberpunk Glow)",
+        organic: "ネイチャー・オーガニック (Organic Natural)",
+        nordic: "スカンジナビアン・フロスト (Nordic Frost)",
+        vapor: "レトロ・ヴェイパーウェイヴ (Vaporwave Retro)"
+      }
+    };
+
+    // Initialize Page
+    window.onload = function() {
+      lucide.createIcons();
+      initTheme();
+      initBackgroundPointer();
+      updateLanguageUI();
+    };
+
+    // Scroll Helper
+    function scrollToFeatures() {
+      document.getElementById('features-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+      activeTab = tabId;
+      
+      const playBtn = document.getElementById('tab-playground-btn');
+      const setupBtn = document.getElementById('tab-setup-btn');
+      const playContent = document.getElementById('tab-playground-content');
+      const setupContent = document.getElementById('tab-setup-content');
+
+      if (tabId === 'playground') {
+        playBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-md cursor-pointer";
+        setupBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-650 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer";
+        playContent.classList.remove('hidden');
+        setupContent.classList.add('hidden');
+      } else {
+        setupBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-md cursor-pointer";
+        playBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-slate-650 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 cursor-pointer";
+        setupContent.classList.remove('hidden');
+        playContent.classList.add('hidden');
+      }
+    }
+
+    // Theme Switch Logic
+    function initTheme() {
+      const toggle = document.getElementById('theme-toggle');
+      toggle.addEventListener('click', toggleTheme);
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      const html = document.documentElement;
+      const knob = document.getElementById('theme-toggle-knob');
+      const icon = document.getElementById('theme-icon');
+
+      if (isDark) {
+        html.classList.add('dark');
+        knob.className = "flex justify-center items-center w-6 h-6 rounded-full transition-all duration-300 z-10 bg-indigo-600 transform translate-x-0";
+        icon.setAttribute('data-lucide', 'moon');
+      } else {
+        html.classList.remove('dark');
+        knob.className = "flex justify-center items-center w-6 h-6 rounded-full transition-all duration-300 z-10 bg-amber-500 transform translate-x-8";
+        icon.setAttribute('data-lucide', 'sun');
+      }
+      lucide.createIcons();
+    }
+
+    // Dynamic Font Size adjustment functions
+    function adjustFontSize(direction) {
+      const minScale = 80;
+      const maxScale = 140;
+      const step = 10;
+      let newScale = currentFontSize + (direction * step);
+      if (newScale >= minScale && newScale <= maxScale) {
+        currentFontSize = newScale;
+        document.documentElement.style.fontSize = `${currentFontSize}%`;
+      }
+    }
+
+    // Reset Font size state
+    function resetFontSize() {
+      currentFontSize = 100;
+      document.documentElement.style.fontSize = '100%';
+    }
+
+    // Language Switching Selector Menu (z-[120])
+    const langBtn = document.getElementById('lang-btn');
+    const langMenu = document.getElementById('lang-menu');
+    const langChevron = document.getElementById('lang-chevron');
+
+    langBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isHidden = langMenu.classList.contains('hidden');
+      if (isHidden) {
+        langMenu.classList.remove('hidden');
+        langChevron.classList.add('rotate-180');
+      } else {
+        langMenu.classList.add('hidden');
+        langChevron.classList.remove('rotate-180');
+      }
+    });
+
+    document.addEventListener('click', function() {
+      langMenu.classList.add('hidden');
+      langChevron.classList.remove('rotate-180');
+    });
+
+    function changeLanguage(langCode) {
+      currentLang = langCode;
+      updateLanguageUI();
+    }
+
+    function updateLanguageUI() {
+      // Update Button state
+      const flagMap = { TH: '🇹🇭 TH', EN: '🇺🇸 EN', CN: '🇨🇳 CN', JA: '🇯🇵 JA' };
+      document.getElementById('current-lang-label').innerText = flagMap[currentLang];
+
+      // Hide/Show Check icons
+      ['TH', 'EN', 'CN', 'JA'].forEach(code => {
+        const el = document.getElementById(`check-${code}`);
+        if (code === currentLang) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      // Update text nodes containing data-i18n attributes
+      const trans = TRANSLATIONS[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (trans[key]) el.innerText = trans[key];
+      });
+
+      // Update Vibe descriptions
+      const vibeTrans = VIBE_TEXT_L10N[currentLang];
+      document.querySelectorAll('[data-vibe-i18n]').forEach(el => {
+        const key = el.getAttribute('data-vibe-i18n');
+        if (vibeTrans[key]) el.innerText = vibeTrans[key];
+      });
+
+      // Update Terminal Info depending on language status
+      if (!isSimulating) {
+        const term = document.getElementById('terminal-output');
+        if (currentLang === 'TH') {
+          term.innerHTML = `<code class="text-slate-500">// ปรับตั้งค่าสไตล์คลื่นพลัง (Vibe) และกดปุ่ม "เริ่มต้นเขียนด้วย Vibe" เพื่อทดสอบตัวประมวลผล</code>`;
+        } else if (currentLang === 'EN') {
+          term.innerHTML = `<code class="text-slate-500">// Configure your vibe parameters and click "Generate Code" to start simulating the neural programming loop.</code>`;
+        } else if (currentLang === 'CN') {
+          term.innerHTML = `<code class="text-slate-500">// 请调整灵感氛围参数，随后点击“生成代码”开启神经网络编程模拟。</code>`;
+        } else {
+          term.innerHTML = `<code class="text-slate-500">// バイブスパラメーターを設定し、"コード生成"ボタンをクリックしてニューラルプログラミングシミュレーションを起動。</code>`;
+        }
+      }
+    }
+
+    // High Performance Mouse pointer logic (No React State Lag)
+    const pointer = document.getElementById('interactive-pointer');
+    let curX = 0, curY = 0;
+    let tgX = 0, tgY = 0;
+
+    function initBackgroundPointer() {
+      window.addEventListener('mousemove', function(e) {
+        const rect = pointer.getBoundingClientRect();
+        tgX = e.clientX - rect.left - rect.width / 2;
+        tgY = e.clientY - rect.top - rect.height / 2;
+      });
+
+      function animatePointer() {
+        curX += (tgX - curX) / 18;
+        curY += (tgY - curY) / 18;
+        pointer.style.transform = `translate(${Math.round(curX)}px, ${Math.round(curY)}px)`;
+        requestAnimationFrame(animatePointer);
+      }
+      animatePointer();
+    }
+
+    // Controls Panel Inputs Update
+    function updateChaos(val) {
+      document.getElementById('chaos-val').innerText = `${val}%`;
+      chaos = parseInt(val);
+    }
+
+    // Update speed response label
+    function updateSpeed(val) {
+      document.getElementById('speed-val').innerText = `${val}s response`;
+      syncSpeed = parseInt(val);
+    }
+
+    function selectVibe(vibeId) {
+      vibeStyle = vibeId;
+      document.querySelectorAll('.vibe-btn').forEach(btn => {
+        btn.className = "vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-transparent border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/50";
+      });
+      
+      const activeBtn = document.getElementById(`vibe-${vibeId}`);
+      activeBtn.className = "vibe-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl border text-left text-sm font-medium transition-all cursor-pointer bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 text-indigo-700 dark:text-indigo-400 shadow-sm";
+    }
+
+    // Sandbox Terminal Simulation
+    function runVibeSimulation() {
+      if (isSimulating) return;
+
+      isSimulating = true;
+      const btn = document.getElementById('simulate-btn');
+      const btnText = document.getElementById('simulate-btn-text');
+      const btnIcon = document.getElementById('simulate-icon');
+      const term = document.getElementById('terminal-output');
+
+      btn.classList.add('opacity-50', 'pointer-events-none');
+      btnIcon.setAttribute('data-lucide', 'loader-2');
+      btnIcon.classList.add('animate-spin');
+      lucide.createIcons();
+
+      term.innerHTML = `<span class="text-indigo-400">// Connecting to human cognitive frequency...</span>\n<span class="text-slate-400">// Analyzing local alpha waves...</span>\n`;
+
+      setTimeout(() => {
+        term.innerHTML += `<span class="text-pink-400">// Vibe Style Matched: ${vibeStyle.toUpperCase()}</span>\n<span class="text-slate-400">// Sync factor locked at ${(chaos * 1.2).toFixed(0)}% accuracy...</span>\n`;
+      }, 800);
+
+      setTimeout(() => {
+        let mockSnippet = "";
+        if (vibeStyle === 'cyber') {
+          mockSnippet = `export const CyberShield = () => {
+  return (
+    &lt;div className="neon-border p-8 bg-zinc-950/90 text-cyan-400"&gt;
+      &lt;h1 className="glitch font-mono" data-text="SECURE"&gt;SECURE SHELL&lt;/h1&gt;
+      &lt;div className="animate-pulse shadow-[0_0_20px_#06b6d4]"&gt;
+        Core Integrity at ${100 - chaos}%
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};`;
+        } else if (vibeStyle === 'organic') {
+          mockSnippet = `export const LeafCard = () => {
+  return (
+    &lt;div className="rounded-3xl bg-emerald-50/50 backdrop-blur-md p-8 border border-emerald-100/40"&gt;
+      &lt;span className="text-xs text-emerald-600 font-serif tracking-widest"&gt;ECO NATURE&lt;/span&gt;
+      &lt;p className="text-emerald-950 font-serif"&gt;Simulated leaf frequency at ${chaos} Hz&lt;/p&gt;
+    &lt;/div&gt;
+  );
+};`;
+        } else if (vibeStyle === 'nordic') {
+          mockSnippet = `export const FrostButton = () => {
+  return (
+    &lt;button className="px-6 py-2.5 rounded-none border border-slate-200 bg-white text-slate-900 tracking-wider hover:bg-slate-50 transition-colors"&gt;
+      MINIMALIST - SLATE ${chaos}
+    &lt;/button&gt;
+  );
+};`;
+        } else {
+          mockSnippet = `export const RetroSynth = () => {
+  return (
+    &lt;div className="p-10 bg-gradient-to-br from-fuchsia-600 to-indigo-900 rounded-xl shadow-2xl shadow-pink-500/20"&gt;
+      &lt;span className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-pink-500 animate-pulse"&gt;
+        1984 Vibe Grid
+      &lt;/span&gt;
+    &lt;/div&gt;
+  );
+};`;
+        }
+
+        term.innerHTML += `\n<span class="text-emerald-400">${mockSnippet}</span>`;
+        
+        // Reset Button States
+        isSimulating = false;
+        btn.classList.remove('opacity-50', 'pointer-events-none');
+        btnIcon.setAttribute('data-lucide', 'play');
+        btnIcon.classList.remove('animate-spin');
+        lucide.createIcons();
+      }, 2200);
+    }
+
+    // Code copying helper
+    function copySnippet(targetId) {
+      const el = document.getElementById(targetId);
+      const tempInput = document.createElement('textarea');
+      tempInput.value = el.innerText || el.textContent;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      
+      const alertMsg = TRANSLATIONS[currentLang].copied || "Copied!";
+      alert(alertMsg);
+    }
+  </script>
+</body>
+</html>
